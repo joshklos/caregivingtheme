@@ -115,7 +115,7 @@
                 "default": true,
                 "group": "post"
             },
-            "show_author": {
+            "show_published_by": {
                 "type": "boolean",
                 "default": true,
                 "group": "post"

@@ -40,9 +40,31 @@
     </section>
     {{/tag}}
 
+    {{!--
+        Pinned posts: add the internal tag "#pinned" to a post (alongside its
+        normal tag, e.g. Blog) and it's shown at the top of that tag's page,
+        and left out of the list below so it doesn't appear twice.
+    --}}
+    {{^is "paged"}}
+        {{#get "posts" filter="tag:{{tag.slug}}+tag:hash-pinned" limit="10"}}
+            {{#if posts}}
+                <section class="pinned-posts gh-canvas">
+                    <h2 class="pinned-posts-title">Pinned</h2>
+                    <div class="post-feed pinned-feed">
+                        {{#foreach posts}}
+                            {{> "loop"}}
+                        {{/foreach}}
+                    </div>
+                </section>
+            {{/if}}
+        {{/get}}
+    {{/is}}
+
     <div class="post-feed gh-feed gh-canvas">
         {{#foreach posts}}
-            {{> "loop"}}
+            {{^has tag="#pinned"}}
+                {{> "loop"}}
+            {{/has}}
         {{/foreach}}
     </div>
 

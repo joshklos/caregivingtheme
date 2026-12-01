@@ -33,6 +33,12 @@ The Ghost editor itself still previews its own colours; the palette appears on t
 - **Introduction below the cover:** create and publish a Ghost **page** with the URL slug `homepage-intro`. Its content (written in the normal editor, with links, bold, multiple paragraphs and so on) appears between the cover and the latest posts. The page itself is marked so search engines don't list it. Delete or unpublish it to remove the introduction.
 - **Latest posts:** two columns, Blog (posts tagged `blog`) and Newsletters (posts tagged `newsletter` or `newsletters`), five posts each, with a "View all" link to each tag page. On mobile, Blog comes first.
 
+# Posts and tag pages
+
+- **Member discussion** appears right after the post content, above the Share button. Posts tagged Newsletter or Newsletters don't show it.
+- **"Published by"** at the end of posts can be turned off with the **Show published by** setting (Design > Theme > Post).
+- **Pinned posts:** add the internal tag `#pinned` to a post and it's shown in a "Pinned" box at the top of each of its tag pages (for example /tag/blog/), and left out of the list below it. Remove the tag to unpin.
+
 # Development
 
 Caregiving Edition styles are compiled using Gulp/PostCSS to polyfill future CSS spec. You'll need [Node](https://nodejs.org/), [pnpm](https://pnpm.io/) and [Gulp](https://gulpjs.com) installed globally. After that, from the theme's root directory:

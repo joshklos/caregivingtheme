@@ -192,3 +192,9 @@
         padding: 10rem 2rem 2.4rem;
     }
 }
+
+/* Member discussion now sits inside the post, between the content and the
+ * share button, so it doesn't need the end-of-page negative margin */
+.single .gh-comments {
+    margin-bottom: 0;
+}

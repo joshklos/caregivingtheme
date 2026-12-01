@@ -31,6 +31,13 @@
         {{content}}
     </div>
 
+    {{!-- Member discussion right after the post, except on newsletters --}}
+    {{#is "post"}}
+        {{^has tag="newsletters,newsletter"}}
+            {{> "comments"}}
+        {{/has}}
+    {{/is}}
+
     {{!-- Share button at the end of the post/page, above "Published by" --}}
     <div class="gh-canvas">
         <div class="gh-meta-share single-share">
@@ -53,7 +60,7 @@
         </div>
 
         <div class="single-footer-middle">
-            {{#if @custom.show_author}}
+            {{#if @custom.show_published_by}}
             <div class="single-footer-top">
                 <h3 class="single-footer-title">Published by:</h3>
                 <div class="author-list">

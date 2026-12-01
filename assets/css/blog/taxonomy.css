@@ -57,3 +57,28 @@
 .tag-signup-button:hover {
     opacity: 0.9;
 }
+
+/* Pinned posts at the top of a tag page (posts with the internal tag
+ * "#pinned") */
+.pinned-posts {
+    margin-bottom: 4.8rem;
+}
+
+.pinned-posts > * {
+    padding: 0 2.4rem;
+    background-color: var(--white-color);
+}
+
+.pinned-posts-title {
+    padding-top: 2rem;
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--evergreen-color);
+}
+
+.pinned-posts .post-feed {
+    padding-bottom: 1rem;
+    margin-top: 0;
+}
