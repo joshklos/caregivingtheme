@@ -1,0 +1,13 @@
+{{!--
+    Decorative images in the empty side margins of the Blog and Newsletters
+    tag pages. Upload them in Ghost Admin under Design > Theme: "Tag page
+    left image" and "Tag page right image" (PNGs or SVGs with transparent
+    backgrounds work best). They're purely decorative, so screen readers
+    skip them, and they only appear on screens wide enough to have margins.
+--}}
+{{#if @custom.tag_page_left_image}}
+    <img class="margin-decoration margin-decoration-left" src="{{img_url @custom.tag_page_left_image size="m"}}" alt="" aria-hidden="true" loading="lazy">
+{{/if}}
+{{#if @custom.tag_page_right_image}}
+    <img class="margin-decoration margin-decoration-right" src="{{img_url @custom.tag_page_right_image size="m"}}" alt="" aria-hidden="true" loading="lazy">
+{{/if}}

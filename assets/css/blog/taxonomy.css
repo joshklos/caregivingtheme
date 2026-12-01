@@ -81,3 +81,49 @@
     padding-bottom: 1rem;
     margin-top: 0;
 }
+
+/* Decorative images in the side margins of the Blog and Newsletters tag
+ * pages (Design > Theme > Tag page left/right image). The left image sits
+ * high and the right one lower, so the page isn't symmetrical. Hidden on
+ * screens too narrow to have empty margins. */
+.margin-decoration {
+    display: none;
+}
+
+@media (min-width: 1100px) {
+    /* No overflow clipping: on a short page an image can extend into the
+     * empty footer margins rather than being cut off */
+    .tag-template .site-main {
+        position: relative;
+    }
+
+    .margin-decoration {
+        position: absolute;
+        z-index: 0;
+        display: block;
+        /* Fill most of the margin beside the 720px column, up to 300px */
+        width: min(30rem, calc((100vw - var(--content-width, 720px)) / 2 - 8rem));
+        height: auto;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .margin-decoration-left {
+        top: 2rem;
+        left: 3vw;
+    }
+
+    .margin-decoration-right {
+        top: 38rem;
+        right: 3vw;
+    }
+
+    /* Keep the page content above the images */
+    .tag-template .taxonomy,
+    .tag-template .pinned-posts,
+    .tag-template .post-feed,
+    .tag-template .load-more {
+        position: relative;
+        z-index: 1;
+    }
+}

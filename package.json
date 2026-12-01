@@ -79,6 +79,12 @@
                 ],
                 "default": "Theme default"
             },
+            "tag_page_left_image": {
+                "type": "image"
+            },
+            "tag_page_right_image": {
+                "type": "image"
+            },
             "homepage_quote": {
                 "type": "text",
                 "group": "homepage"

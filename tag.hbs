@@ -3,6 +3,13 @@
 <main class="site-main">
 
     {{#tag}}
+    {{!-- Decorative images in the side margins (Blog and Newsletters only) --}}
+    {{#match slug "blog"}}
+        {{> "margin-decorations"}}
+    {{else match slug "newsletters"}}
+        {{> "margin-decorations"}}
+    {{/match}}
+
     <section class="taxonomy">
 
         {{!-- Other tags show their image as a small circle above the name;
