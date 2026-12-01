@@ -79,11 +79,47 @@
                 ],
                 "default": "Theme default"
             },
-            "tag_page_left_image": {
+            "blog_margin_left_image": {
                 "type": "image"
             },
-            "tag_page_right_image": {
+            "blog_margin_right_image": {
                 "type": "image"
+            },
+            "blog_margin_image_positions": {
+                "type": "select",
+                "options": [
+                    "Left top, right low",
+                    "Left top, right middle",
+                    "Left top, right top",
+                    "Left middle, right low",
+                    "Left middle, right top",
+                    "Left middle, right middle",
+                    "Left low, right top",
+                    "Left low, right middle",
+                    "Left low, right low"
+                ],
+                "default": "Left top, right low"
+            },
+            "newsletters_margin_left_image": {
+                "type": "image"
+            },
+            "newsletters_margin_right_image": {
+                "type": "image"
+            },
+            "newsletters_margin_image_positions": {
+                "type": "select",
+                "options": [
+                    "Left top, right low",
+                    "Left top, right middle",
+                    "Left top, right top",
+                    "Left middle, right low",
+                    "Left middle, right top",
+                    "Left middle, right middle",
+                    "Left low, right top",
+                    "Left low, right middle",
+                    "Left low, right low"
+                ],
+                "default": "Left top, right low"
             },
             "homepage_quote": {
                 "type": "text",

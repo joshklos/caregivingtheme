@@ -83,9 +83,8 @@
 }
 
 /* Decorative images in the side margins of the Blog and Newsletters tag
- * pages (Design > Theme > Tag page left/right image). The left image sits
- * high and the right one lower, so the page isn't symmetrical. Hidden on
- * screens too narrow to have empty margins. */
+ * pages (Design > Theme: margin left/right image and positions, set per
+ * page). Hidden on screens too narrow to have empty margins. */
 .margin-decoration {
     display: none;
 }
@@ -109,14 +108,22 @@
     }
 
     .margin-decoration-left {
-        top: 2rem;
         left: 3vw;
     }
 
     .margin-decoration-right {
-        top: 38rem;
         right: 3vw;
     }
+
+    /* Vertical positions, from the "margin image positions" settings:
+     * top = beside the logo, middle = beside the top of the post list,
+     * low = further down the post list */
+    .is-left-top .margin-decoration-left { top: 2rem; }
+    .is-left-middle .margin-decoration-left { top: 20rem; }
+    .is-left-low .margin-decoration-left { top: 38rem; }
+    .is-right-top .margin-decoration-right { top: 2rem; }
+    .is-right-middle .margin-decoration-right { top: 20rem; }
+    .is-right-low .margin-decoration-right { top: 38rem; }
 
     /* Keep the page content above the images */
     .tag-template .taxonomy,

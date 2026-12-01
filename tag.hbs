@@ -5,9 +5,9 @@
     {{#tag}}
     {{!-- Decorative images in the side margins (Blog and Newsletters only) --}}
     {{#match slug "blog"}}
-        {{> "margin-decorations"}}
+        {{> "margin-decorations" deco_left=@custom.blog_margin_left_image deco_right=@custom.blog_margin_right_image deco_positions=@custom.blog_margin_image_positions}}
     {{else match slug "newsletters"}}
-        {{> "margin-decorations"}}
+        {{> "margin-decorations" deco_left=@custom.newsletters_margin_left_image deco_right=@custom.newsletters_margin_right_image deco_positions=@custom.newsletters_margin_image_positions}}
     {{/match}}
 
     <section class="taxonomy">
