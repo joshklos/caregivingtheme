@@ -37,6 +37,7 @@ The Ghost editor itself still previews its own colours; the palette appears on t
 
 - **Member discussion** appears right after the post content, above the Share button. Posts tagged Newsletter or Newsletters don't show it.
 - **"Published by"** at the end of posts can be turned off with the **Show published by** setting (Design > Theme > Post).
+- **You might also like:** up to 3 posts sharing a topic tag with the post. Blog, Newsletter(s) and internal tags (like `#pinned`) don't count, so a post needs a topic tag (e.g. Self-care) to show the section. Turn it off with **Show related posts** (Design > Theme > Post).
 - **Listing date format** (Design > Theme): how dates appear in post lists (tag pages, homepage columns, related posts). "Theme default" keeps the original style: day and month in compact lists, the full date where excerpts are shown.
 - **Blog and Newsletters logos:** the image set on each tag in Ghost Admin (Tags > edit tag > Tag image) replaces the title on /tag/blog/ and /tag/newsletters/, at 120px tall (70px on mobile). Until an image is set, the logos bundled with the theme in assets/images/ are used. Other tags show their image as a small circle above the name.
 - **Pinned posts:** add the internal tag `#pinned` to a post and it's shown in a "Pinned" box at the top of each of its tag pages (for example /tag/blog/), and left out of the list below it. Remove the tag to unpin.
