@@ -1,14 +1,16 @@
 {{!--
     One column of latest posts on the homepage (see index.hbs).
-    Params: type (class suffix), label (column heading), link (tag slug for
-    "View all"), filter (Ghost filter selecting the posts).
+    Params: column_type (class suffix), column_label (heading), column_tag
+    (tag slug for "View all"), column_filter (Ghost filter for the posts).
+    The names are prefixed and read with "this." so they can't clash with
+    Ghost's built-in helpers (for example {{link}} and {{filter}}).
 --}}
-<section class="home-column home-column-{{type}}">
+<section class="home-column home-column-{{this.column_type}}">
     <header class="home-column-header">
-        <h2 class="home-column-title">{{label}}</h2>
-        <a class="home-column-more" href="{{@site.url}}/tag/{{link}}/">View all</a>
+        <h2 class="home-column-title">{{this.column_label}}</h2>
+        <a class="home-column-more" href="{{@site.url}}/tag/{{this.column_tag}}/">View all</a>
     </header>
-    {{#get "posts" filter=filter limit="5" include="tags,authors"}}
+    {{#get "posts" filter=this.column_filter limit="5" include="tags,authors"}}
         {{#if posts}}
             <div class="post-feed{{#match @custom.feed_layout "!=" "Minimal"}} expanded{{/match}}{{#match @custom.feed_layout "Right thumbnail"}} right-thumbnail{{/match}}{{#match @custom.feed_layout "Text-only"}} text-only{{/match}} home-column-feed">
                 {{#foreach posts}}
