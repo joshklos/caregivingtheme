@@ -20,19 +20,33 @@
     }
 }
 
-/* Accent-coloured header (shown when the site has a cover image): Petal
- * navigation text and icons, and a Petal subscribe button with Evergreen
- * text */
+/* Accent-coloured header (shown when the site has a cover image).
+ * Text and icons are Petal, and the subscribe button is Petal with
+ * Evergreen text. When the accent colour is light, a script in default.hbs
+ * adds .has-light-accent to <html> and the colours swap so they stay
+ * readable. */
+:root {
+    --head-text-color: var(--petal-color);
+    --head-btn-color: var(--evergreen-color);
+    --head-btn-background: var(--petal-color);
+}
+
+.has-light-accent {
+    --head-text-color: var(--evergreen-color);
+    --head-btn-color: var(--petal-color);
+    --head-btn-background: var(--evergreen-color);
+}
+
 .is-head-brand:not(.is-head-transparent) :is(.gh-head .nav a, .gh-head-description, .gh-head-link, .gh-head-logo, .gh-head-logo a, .gh-search, .gh-social, .nav-more-toggle) {
-    color: var(--petal-color);
+    color: var(--head-text-color);
 }
 
 .is-head-brand:not(.is-head-transparent) .gh-burger::before,
 .is-head-brand:not(.is-head-transparent) .gh-burger::after {
-    background-color: var(--petal-color);
+    background-color: var(--head-text-color);
 }
 
 .is-head-brand:not(.is-head-transparent) .gh-head-btn {
-    color: var(--evergreen-color);
-    background-color: var(--petal-color);
+    color: var(--head-btn-color);
+    background-color: var(--head-btn-background);
 }

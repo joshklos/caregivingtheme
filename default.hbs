@@ -9,6 +9,37 @@
     <link rel="stylesheet" href="{{asset "built/screen.css"}}">
 
     {{ghost_head}}
+
+    {{!-- Header text colour: on a light accent colour, switch the navigation
+          from Petal to Evergreen (whichever contrasts more). Runs before the
+          page is drawn, so there's no flash of the wrong colour. --}}
+    <script>
+        (function () {
+            var hex = '{{@site.accent_color}}'.replace('#', '');
+            if (hex.length === 3) hex = hex.replace(/(.)/g, '$1$1');
+            if (!/^[0-9a-f]{6}$/i.test(hex)) return;
+
+            function luminance(h) {
+                var rgb = [0, 2, 4].map(function (i) {
+                    var c = parseInt(h.substr(i, 2), 16) / 255;
+                    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+            }
+
+            function contrast(a, b) {
+                return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+            }
+
+            var accent = luminance(hex);
+            var petal = luminance('F4ECDF');
+            var evergreen = luminance('2F3D2C');
+
+            if (contrast(accent, evergreen) > contrast(accent, petal)) {
+                document.documentElement.classList.add('has-light-accent');
+            }
+        })();
+    </script>
 </head>
 
 <body class="{{body_class}}{{{block "body_class"}}} is-head-{{#match @custom.navigation_layout "Logo on the left"}}left-logo{{else match @custom.navigation_layout "Logo in the middle"}}middle-logo{{else}}stacked{{/match}}{{#match @custom.title_font "=" "Elegant serif"}} has-serif-title{{/match}}{{#match @custom.body_font "=" "Elegant serif"}} has-serif-body{{/match}}{{#if @site.cover_image}} is-head-brand{{/if}}">
