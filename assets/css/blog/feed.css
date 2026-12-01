@@ -97,6 +97,20 @@
     text-transform: uppercase;
 }
 
+/* Dates in the "Listing date format" chosen in Design > Theme. Each format
+ * gets a fixed width (fits its longest date) so titles line up. */
+.feed-calendar-formatted {
+    display: block;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.feed-calendar-formatted.is-day-month { min-width: 4.2em; }
+.feed-calendar-formatted.is-month-year { min-width: 5.5em; }
+.feed-calendar-formatted.is-full { min-width: 7.2em; }
+.feed-calendar-formatted.is-long { min-width: 11.4em; }
+
 .feed-image {
     flex-shrink: 0;
     width: 160px;

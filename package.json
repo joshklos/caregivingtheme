@@ -67,6 +67,18 @@
                 ],
                 "default": "Elegant serif"
             },
+            "listing_date_format": {
+                "type": "select",
+                "options": [
+                    "Theme default",
+                    "10 Nov",
+                    "10 Nov 2026",
+                    "Nov 10, 2026",
+                    "November 10, 2026",
+                    "Nov 2026"
+                ],
+                "default": "Theme default"
+            },
             "homepage_quote": {
                 "type": "text",
                 "group": "homepage"

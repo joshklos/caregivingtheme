@@ -37,6 +37,7 @@ The Ghost editor itself still previews its own colours; the palette appears on t
 
 - **Member discussion** appears right after the post content, above the Share button. Posts tagged Newsletter or Newsletters don't show it.
 - **"Published by"** at the end of posts can be turned off with the **Show published by** setting (Design > Theme > Post).
+- **Listing date format** (Design > Theme): how dates appear in post lists (tag pages, homepage columns, related posts). "Theme default" keeps the original style: day and month in compact lists, the full date where excerpts are shown.
 - **Pinned posts:** add the internal tag `#pinned` to a post and it's shown in a "Pinned" box at the top of each of its tag pages (for example /tag/blog/), and left out of the list below it. Remove the tag to unpin.
 
 # Development

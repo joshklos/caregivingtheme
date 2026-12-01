@@ -1,0 +1,15 @@
+{{!-- Post date in lists, in the format chosen in the "Listing date format"
+      setting (Design > Theme). "Theme default" is handled in loop.hbs. --}}
+{{~#match @custom.listing_date_format "10 Nov"~}}
+    {{date published_at format="D MMM"}}
+{{~else match @custom.listing_date_format "10 Nov 2026"~}}
+    {{date published_at format="D MMM YYYY"}}
+{{~else match @custom.listing_date_format "Nov 10, 2026"~}}
+    {{date published_at format="MMM D, YYYY"}}
+{{~else match @custom.listing_date_format "November 10, 2026"~}}
+    {{date published_at format="MMMM D, YYYY"}}
+{{~else match @custom.listing_date_format "Nov 2026"~}}
+    {{date published_at format="MMM YYYY"}}
+{{~else~}}
+    {{date published_at format="D MMM YYYY"}}
+{{~/match~}}

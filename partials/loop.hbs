@@ -1,13 +1,20 @@
 <article class="feed {{post_class}}" data-month="{{date format="MMMM YYYY"}}">
 
-    <div class="feed-calendar">
-        <div class="feed-calendar-day">
-            {{date published_at format="DD"}}
+    {{#match @custom.listing_date_format "Theme default"}}
+        <div class="feed-calendar">
+            <div class="feed-calendar-day">
+                {{date published_at format="DD"}}
+            </div>
+            <div class="feed-calendar-month">
+                {{date published_at format="MMM"}}
+            </div>
         </div>
-        <div class="feed-calendar-month">
-            {{date published_at format="MMM"}}
+    {{else}}
+        {{!-- Fixed width per format so titles line up --}}
+        <div class="feed-calendar feed-calendar-formatted {{#match @custom.listing_date_format "10 Nov"}}is-day-month{{else match @custom.listing_date_format "Nov 2026"}}is-month-year{{else match @custom.listing_date_format "November 10, 2026"}}is-long{{else}}is-full{{/match}}">
+            {{> "listing-date"}}
         </div>
-    </div>
+    {{/match}}
 
     {{#match @custom.feed_layout "!=" "Text-only"}}
     {{#match @custom.feed_layout "!=" "Minimal"}}
@@ -33,7 +40,7 @@
         {{/if}}
         <div class="feed-right">
             <time class="feed-date" datetime="{{date format="YYYY-MM-DD"}}">
-                {{date published_at format="DD MMM YYYY"}}
+                {{#match @custom.listing_date_format "Theme default"}}{{date published_at format="DD MMM YYYY"}}{{else}}{{> "listing-date"}}{{/match}}
             </time>
             <div class="feed-visibility feed-visibility-{{visibility}}">
                 {{> "icons/star"}}
