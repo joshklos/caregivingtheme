@@ -5,20 +5,27 @@
     {{#tag}}
     <section class="taxonomy">
 
-        {{#if feature_image}}
-            <div class="taxonomy-media u-placeholder square">
-                <img class="u-object-fit" src="{{img_url feature_image size="s"}}" alt="{{name}}">
-            </div>
-        {{/if}}
+        {{!-- Other tags show their image as a small circle above the name;
+              Blog and Newsletters show theirs as the logo below instead --}}
+        {{#match slug "blog"}}{{else match slug "newsletters"}}{{else}}
+            {{#if feature_image}}
+                <div class="taxonomy-media u-placeholder square">
+                    <img class="u-object-fit" src="{{img_url feature_image size="s"}}" alt="{{name}}">
+                </div>
+            {{/if}}
+        {{/match}}
 
         <header class="single-header gh-canvas">
+            {{!-- Blog and Newsletters: the tag's image (Tags > edit tag > Tag
+                  image in Ghost Admin) replaces the title. Until one is
+                  uploaded, the logo bundled with the theme is used. --}}
             {{#match slug "blog"}}
                 <h1 class="single-title tag-lockup tag-lockup-blog">
-                    <img src="{{asset "images/blog-lockup-evergreen.svg"}}" alt="Caregiving...UP for Discussion" width="2666" height="620">
+                    <img src="{{#if feature_image}}{{img_url feature_image}}{{else}}{{asset "images/blog-lockup-evergreen.svg"}}{{/if}}" alt="Caregiving...UP for Discussion">
                 </h1>
             {{else match slug "newsletters"}}
                 <h1 class="single-title tag-lockup tag-lockup-newsletters">
-                    <img src="{{asset "images/newsletter-lockup-evergreen.svg"}}" alt="CaregivingUP Today" width="3104" height="645">
+                    <img src="{{#if feature_image}}{{img_url feature_image}}{{else}}{{asset "images/newsletter-lockup-evergreen.svg"}}{{/if}}" alt="CaregivingUP Today">
                 </h1>
             {{else}}
                 <h1 class="single-title">{{name}}</h1>
