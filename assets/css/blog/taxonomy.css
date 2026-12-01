@@ -157,3 +157,9 @@
         z-index: 1;
     }
 }
+
+/* Tag description: left-aligned across the content column (the logo or
+ * title and the sign-up button above/below it stay centred) */
+.tag-template .taxonomy .single-excerpt {
+    text-align: left;
+}
