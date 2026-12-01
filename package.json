@@ -44,7 +44,11 @@
         "custom": {
             "navigation_layout": {
                 "type": "select",
-                "options": ["Logo on the left", "Logo in the middle", "Stacked"],
+                "options": [
+                    "Logo on the left",
+                    "Logo in the middle",
+                    "Stacked"
+                ],
                 "default": "Logo on the left"
             },
             "title_font": {
@@ -63,7 +67,11 @@
                 ],
                 "default": "Elegant serif"
             },
-            "email_signup_text": {
+            "homepage_quote": {
+                "type": "text",
+                "group": "homepage"
+            },
+            "homepage_quote_attribution": {
                 "type": "text",
                 "group": "homepage"
             },

@@ -1,0 +1,152 @@
+/* Homepage: quote over the cover, introduction, and the two "latest"
+ * columns (see index.hbs, partials/cover.hbs and partials/home-intro.hbs) */
+
+/* Quote over the cover image (Design > Homepage in Ghost Admin) */
+.cover-quote {
+    position: relative;
+    margin: 0;
+    padding: 0 2rem;
+    color: var(--evergreen-color);
+}
+
+.with-full-cover .cover-quote {
+    color: var(--petal-color);
+    text-shadow: 0 1px 16px rgb(0 0 0 / 0.35);
+}
+
+.cover-quote-text {
+    margin: 0;
+    padding: 0;
+    font-family: var(--gh-font-heading, var(--font-serif-heading));
+    font-size: 4rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    border: 0;
+    word-break: break-word;
+}
+
+/* Curly quotation marks around the quote */
+.cover-quote-text::before {
+    content: "\201C";
+}
+
+.cover-quote-text::after {
+    content: "\201D";
+}
+
+/* "figcaption" has a grey caption style elsewhere; use the quote colour */
+.cover-quote .cover-quote-attribution {
+    margin-top: 2.4rem;
+    color: inherit;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cover-quote-attribution::before {
+    content: "\2014\00a0";
+}
+
+@media (max-width: 767px) {
+    .cover-quote-text {
+        font-size: 2.8rem;
+    }
+
+    .cover-quote-attribution {
+        font-size: 1.5rem;
+    }
+}
+
+/* Introduction below the cover (the "homepage-intro" page) */
+.home-intro {
+    padding: 6vmin 0 0;
+}
+
+.home-intro-content {
+    margin-top: 0;
+}
+
+/* Latest posts: Blog on the left, Newsletters on the right */
+/* The columns, and the "Latest" heading above them, use the wide
+ * container instead of the narrow reading column */
+.home-columns,
+.home-template .feed-header {
+    --main: min(var(--container-width, 1200px), 100% - var(--gap) * 2);
+}
+
+.home-columns {
+    row-gap: 6rem;
+}
+
+.home-columns > .home-column {
+    grid-column: main;
+}
+
+@media (min-width: 768px) {
+    /* Gutter | Blog | 6rem gap | Newsletters | gutter. The two columns split
+     * the wide container equally; the gutters take the remaining space. */
+    .home-columns {
+        --column-gap: 6rem;
+        --half: calc((var(--main) - var(--column-gap)) / 2);
+        grid-template-columns:
+            [full-start] var(--full)
+            [main-start] var(--half)
+            [blog-end] var(--column-gap)
+            [newsletter-start] var(--half)
+            [main-end] var(--full)
+            [full-end];
+    }
+
+    .home-columns > .home-column-blog {
+        grid-column: main-start / blog-end;
+    }
+
+    .home-columns > .home-column-newsletter {
+        grid-column: newsletter-start / main-end;
+    }
+}
+
+.home-column-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding-bottom: 1rem;
+    margin-bottom: 3.2rem;
+    border-bottom: 2px solid var(--evergreen-color);
+}
+
+.home-column-title {
+    margin: 0;
+    font-size: 2.7rem;
+}
+
+.home-column-more {
+    flex-shrink: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--evergreen-color);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.home-column-empty {
+    color: var(--secondary-text-color);
+}
+
+/* Narrower columns: smaller thumbnails in the expanded layout */
+@media (min-width: 768px) {
+    .home-column .feed-image {
+        width: 120px;
+        margin-right: 2rem;
+    }
+
+    .home-column .post-feed.right-thumbnail .feed-image {
+        margin-right: 0;
+        margin-left: 2rem;
+    }
+}

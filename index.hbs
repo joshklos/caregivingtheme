@@ -10,13 +10,17 @@
         {{/if}}
     </header>
 
-    <div class="post-feed{{#match @custom.feed_layout "!=" "Minimal"}} expanded{{/match}}{{#match @custom.feed_layout "Right thumbnail"}} right-thumbnail{{/match}}{{#match @custom.feed_layout "Text-only"}} text-only{{/match}} gh-feed gh-canvas">
-        {{#foreach posts}}
-            {{> "loop"}}
-        {{/foreach}}
-    </div>
+    {{!--
+        Latest posts in two columns: posts tagged "blog" on the left and
+        posts tagged "newsletter" or "newsletters" on the right. Ghost matches
+        tags by slug, and slugs are always lowercase, so a tag named "Blog",
+        "BLOG" or "blog" all match. On mobile the blog column comes first.
+    --}}
 
-    {{pagination}}
+    <div class="home-columns gh-canvas">
+        {{> "latest-column" type="blog" label="Blog" link="blog" filter="tag:blog"}}
+        {{> "latest-column" type="newsletter" label="Newsletters" link="newsletters" filter="tag:[newsletter,newsletters]"}}
+    </div>
 
 </main>
 

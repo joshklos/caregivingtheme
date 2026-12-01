@@ -27,6 +27,12 @@ The colour you pick for a callout in the Ghost editor maps to the theme palette:
 
 The Ghost editor itself still previews its own colours; the palette appears on the published site.
 
+# Homepage
+
+- **Quote over the cover image:** set **Homepage quote** and **Homepage quote attribution** in Ghost Admin under Design > Theme > Homepage. The theme adds the quotation marks and the dash before the attribution. With no quote set, the site description shows instead.
+- **Introduction below the cover:** create and publish a Ghost **page** with the URL slug `homepage-intro`. Its content (written in the normal editor, with links, bold, multiple paragraphs and so on) appears between the cover and the latest posts. The page itself is marked so search engines don't list it. Delete or unpublish it to remove the introduction.
+- **Latest posts:** two columns, Blog (posts tagged `blog`) and Newsletters (posts tagged `newsletter` or `newsletters`), five posts each, with a "View all" link to each tag page. On mobile, Blog comes first.
+
 # Development
 
 Caregiving Edition styles are compiled using Gulp/PostCSS to polyfill future CSS spec. You'll need [Node](https://nodejs.org/), [pnpm](https://pnpm.io/) and [Gulp](https://gulpjs.com) installed globally. After that, from the theme's root directory:
