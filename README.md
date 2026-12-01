@@ -23,7 +23,7 @@ The colour you pick for a callout in the Ghost editor maps to the theme palette:
 | Yellow | Golden Hour `#F7D7A6` | Evergreen `#2F3D2C` |
 | Purple | Pampas `#D8C3A0` | Evergreen `#2F3D2C` |
 | White | Petal `#F4ECDF` | Evergreen `#2F3D2C` |
-| Accent | Site accent colour | Cream `#F7F2E8` |
+| Accent | Site accent colour | Cream `#F7F2E8`, or Evergreen `#2F3D2C` on a light accent colour |
 
 The Ghost editor itself still previews its own colours; the palette appears on the published site.
 

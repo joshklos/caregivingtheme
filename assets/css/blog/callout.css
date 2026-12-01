@@ -13,6 +13,7 @@
  *   Purple                 Pampas      #D8C3A0    Evergreen #2F3D2C
  *   White                  Petal       #F4ECDF    Evergreen #2F3D2C
  *   Accent                 site accent colour     Cream     #F7F2E8
+ *                                                 (Evergreen #2F3D2C on a light accent)
  */
 
 @font-face {
@@ -98,6 +99,12 @@
 .gh-content .kg-callout-card.kg-callout-card-accent {
     --callout-bg: var(--brand-color);
     --callout-text: var(--callout-cream);
+}
+
+/* On a light accent colour (detected by the script in default.hbs, which
+ * adds .has-light-accent to <html>), use Evergreen text instead */
+.has-light-accent .gh-content .kg-callout-card.kg-callout-card-accent {
+    --callout-text: var(--callout-evergreen);
 }
 
 /* No emoji */
