@@ -87,46 +87,66 @@
 
 /* Decorative images in the side margins of the Blog and Newsletters tag
  * pages (Design > Theme: margin left/right image and positions, set per
- * page). Hidden on screens too narrow to have empty margins. */
+ * page). Hidden on screens too narrow to have empty margins.
+ *
+ * Each image sits a fixed 40px out from the 720px content column, so the
+ * botanicals frame the posts; on wider screens the extra space goes to
+ * the outer edge. Images never extend below the page content: on a short
+ * page they move up, and only if that's not enough do they shrink
+ * (keeping their proportions) to fit above the footer. */
 .margin-decoration {
     display: none;
 }
 
 @media (min-width: 1100px) {
-    /* No overflow clipping: on a short page an image can extend into the
-     * empty footer margins rather than being cut off */
     .tag-template .site-main {
         position: relative;
+        --deco-column: var(--content-width, 720px);
+        --deco-gap: 4rem;
     }
 
     .margin-decoration {
+        --deco-top: 2rem;
+        /* The chosen position, moved up on short pages so there's always
+           at least 240px of room (24rem + the 40px bottom gap) above the
+           footer, but never above the top of the page content */
+        --deco-y: max(2rem, min(var(--deco-top), calc(100% - 28rem)));
         position: absolute;
+        top: var(--deco-y);
         z-index: 0;
         display: block;
-        /* Fill most of the margin beside the 720px column, up to 300px */
-        width: min(30rem, calc((100vw - var(--content-width, 720px)) / 2 - 8rem));
+        /* Margin width minus the 40px gap and 20px from the window edge,
+           up to 300px. Percentages are of the page width here. */
+        width: min(30rem, calc((100% - var(--deco-column)) / 2 - var(--deco-gap) - 2rem));
         height: auto;
+        /* Stop 40px above the bottom of the page content (and the footer) */
+        max-height: calc(100% - var(--deco-y) - 4rem);
+        object-fit: contain;
         pointer-events: none;
         user-select: none;
     }
 
+    /* Right edge of the left image 40px from the column's left edge */
     .margin-decoration-left {
-        left: 3vw;
+        right: calc(50% + var(--deco-column) / 2 + var(--deco-gap));
+        object-position: right top;
     }
 
+    /* Left edge of the right image 40px from the column's right edge */
     .margin-decoration-right {
-        right: 3vw;
+        left: calc(50% + var(--deco-column) / 2 + var(--deco-gap));
+        object-position: left top;
     }
 
     /* Vertical positions, from the "margin image positions" settings:
      * top = beside the logo, middle = beside the top of the post list,
      * low = further down the post list */
-    .is-left-top .margin-decoration-left { top: 2rem; }
-    .is-left-middle .margin-decoration-left { top: 20rem; }
-    .is-left-low .margin-decoration-left { top: 38rem; }
-    .is-right-top .margin-decoration-right { top: 2rem; }
-    .is-right-middle .margin-decoration-right { top: 20rem; }
-    .is-right-low .margin-decoration-right { top: 38rem; }
+    .is-left-top .margin-decoration-left { --deco-top: 2rem; }
+    .is-left-middle .margin-decoration-left { --deco-top: 20rem; }
+    .is-left-low .margin-decoration-left { --deco-top: 38rem; }
+    .is-right-top .margin-decoration-right { --deco-top: 2rem; }
+    .is-right-middle .margin-decoration-right { --deco-top: 20rem; }
+    .is-right-low .margin-decoration-right { --deco-top: 38rem; }
 
     /* Keep the page content above the images */
     .tag-template .taxonomy,
