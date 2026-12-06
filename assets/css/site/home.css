@@ -81,6 +81,20 @@
     top: calc(100% * 2 / 3);
 }
 
+/* Half-screen cover: the image is shorter, so instead of centring on the
+ * thirds, inset the quote's top (or bottom) edge 10% from the top (or
+ * bottom) of the image */
+.with-full-cover .cover.half.is-quote-top .cover-content {
+    top: 10%;
+    transform: translateX(-50%);
+}
+
+.with-full-cover .cover.half.is-quote-bottom .cover-content {
+    top: auto;
+    bottom: 10%;
+    transform: translateX(-50%);
+}
+
 /* Introduction below the cover (the "homepage-intro" page) */
 .home-intro {
     padding: 6vmin 0 0;

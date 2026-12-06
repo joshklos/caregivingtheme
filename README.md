@@ -29,7 +29,7 @@ The Ghost editor itself still previews its own colours; the palette appears on t
 
 # Homepage
 
-- **Quote over the cover image:** set **Homepage quote**, **Homepage quote attribution** and **Homepage quote location** (Top, Middle or Bottom: the quote's centre sits a third of the way down, halfway, or two thirds of the way down the image) in Ghost Admin under Design > Theme > Homepage. The theme adds the quotation marks and the dash before the attribution. With no quote set, the site description shows instead.
+- **Quote over the cover image:** set **Homepage quote**, **Homepage quote attribution** and **Homepage quote location** (Top, Middle or Bottom: on a Fullscreen cover the quote's centre sits a third of the way down, halfway, or two thirds of the way down the image; on a Half screen cover, Top and Bottom inset the quote's top or bottom edge 10% from the image edge) in Ghost Admin under Design > Theme > Homepage. The theme adds the quotation marks and the dash before the attribution. With no quote set, the site description shows instead.
 - **Introduction below the cover:** create and publish a Ghost **page** with the URL slug `homepage-intro`. Its content (written in the normal editor, with links, bold, multiple paragraphs and so on) appears between the cover and the latest posts. The page itself is marked so search engines don't list it. Delete or unpublish it to remove the introduction.
 - **Latest posts:** two columns, Blog (posts tagged `blog`) and Newsletters (posts tagged `newsletter` or `newsletters`), five posts each, with a "View all" link to each tag page. On mobile, Blog comes first.
 
