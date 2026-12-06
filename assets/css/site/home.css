@@ -61,6 +61,26 @@
     }
 }
 
+/* Quote location over the cover image (Homepage quote location setting).
+ * Middle is the default centring. Top and Bottom put the vertical centre
+ * of the quote a third of the way down from the top, or a third of the way
+ * up from the bottom, of the image. */
+.with-full-cover .cover:is(.is-quote-top, .is-quote-bottom) .cover-content {
+    position: absolute;
+    left: 50%;
+    width: calc(100% - var(--gap, 2rem) * 2);
+    margin: 0;
+    transform: translate(-50%, -50%);
+}
+
+.with-full-cover .cover.is-quote-top .cover-content {
+    top: calc(100% / 3);
+}
+
+.with-full-cover .cover.is-quote-bottom .cover-content {
+    top: calc(100% * 2 / 3);
+}
+
 /* Introduction below the cover (the "homepage-intro" page) */
 .home-intro {
     padding: 6vmin 0 0;

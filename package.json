@@ -129,6 +129,16 @@
                 "type": "text",
                 "group": "homepage"
             },
+            "homepage_quote_location": {
+                "type": "select",
+                "options": [
+                    "Top",
+                    "Middle",
+                    "Bottom"
+                ],
+                "default": "Middle",
+                "group": "homepage"
+            },
             "publication_cover_style": {
                 "type": "select",
                 "options": [
@@ -136,16 +146,6 @@
                     "Half screen"
                 ],
                 "default": "Fullscreen",
-                "group": "homepage"
-            },
-            "show_featured_posts": {
-                "type": "boolean",
-                "default": true,
-                "group": "homepage"
-            },
-            "featured_title": {
-                "type": "text",
-                "default": "Featured articles",
                 "group": "homepage"
             },
             "feed_title": {

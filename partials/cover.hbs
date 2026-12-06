@@ -1,4 +1,4 @@
-<div class="cover{{#if @site.cover_image}} image-loading{{/if}}{{#match @custom.publication_cover_style "Half screen"}} half{{/match}} gh-outer">
+<div class="cover{{#if @site.cover_image}} image-loading{{/if}}{{#match @custom.publication_cover_style "Half screen"}} half{{/match}}{{#match @custom.homepage_quote_location "Top"}} is-quote-top{{else match @custom.homepage_quote_location "Bottom"}} is-quote-bottom{{/match}} gh-outer">
     {{#if @site.cover_image}}
         <img class="cover-image u-object-fit" src="{{@site.cover_image}}" alt="{{@site.title}}">
     {{/if}}
