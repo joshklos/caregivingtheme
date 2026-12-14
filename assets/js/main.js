@@ -4,6 +4,7 @@ var timeout;
 var st = 0;
 
 cover();
+floatImages();
 callouts(); // before pagination(), so an error there can't stop it
 pagination(false);
 
@@ -167,4 +168,36 @@ function callouts() {
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(layout);
     }
+}
+
+/* Floating images in posts. An "Image left" / "Image right" snippet (an
+ * HTML card containing <div class="float-image-marker" data-float="left">)
+ * placed directly above an image card floats that image to one side, and
+ * the paragraphs after it wrap around it on wider screens. On phones the
+ * image stays full width. Wide and full-width images aren't floated. */
+function floatImages() {
+    'use strict';
+    var markers = document.querySelectorAll('.gh-content .float-image-marker');
+    if (!markers.length) return;
+
+    var FLOWS = ['P', 'UL', 'OL', 'BLOCKQUOTE'];
+
+    Array.prototype.forEach.call(markers, function (marker) {
+        var side = marker.getAttribute('data-float') === 'right' ? 'right' : 'left';
+        var image = marker.nextElementSibling;
+        var parent = marker.parentElement;
+        marker.parentElement.removeChild(marker);
+
+        if (!image || !image.classList.contains('kg-image-card')) return;
+        if (image.classList.contains('kg-width-wide') || image.classList.contains('kg-width-full')) return;
+        if (!image.nextElementSibling || FLOWS.indexOf(image.nextElementSibling.tagName) === -1) return;
+
+        var flow = document.createElement('div');
+        flow.className = 'image-flow image-flow-' + side;
+        parent.insertBefore(flow, image);
+        flow.appendChild(image);
+        while (flow.nextElementSibling && FLOWS.indexOf(flow.nextElementSibling.tagName) !== -1) {
+            flow.appendChild(flow.nextElementSibling);
+        }
+    });
 }

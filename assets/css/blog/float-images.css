@@ -1,0 +1,57 @@
+/* Floating images in posts (see floatImages() in assets/js/main.js).
+ *
+ * In Ghost Admin, insert the "Image left" or "Image right" snippet directly
+ * above an image card. The snippet is an HTML card containing:
+ *   <div class="float-image-marker" data-float="left">⬅ Image left</div>
+ * Its label is only visible in the editor; the theme hides it on the site.
+ * The script then groups the image with the paragraphs after it so the
+ * text can wrap around the image on screens 768px and wider. */
+
+.gh-content .float-image-marker {
+    display: none;
+}
+
+.gh-content .image-flow {
+    display: flow-root;
+}
+
+.gh-content .image-flow > * + * {
+    margin-top: calc(1.6em * var(--content-spacing-multiplier, 1));
+}
+
+.has-serif-body:not([class*=" gh-font-body"]):not([class^="gh-font-body"]) .gh-content .image-flow > :is(p, ul, ol, blockquote) {
+    font-family: var(--gh-font-body, var(--font-serif));
+}
+
+@media (min-width: 768px) {
+    .gh-content .image-flow > .kg-image-card {
+        width: 40%;
+        margin-top: 0.4em;
+        margin-bottom: 1.2em;
+    }
+
+    .gh-content .image-flow-left > .kg-image-card {
+        float: left;
+        margin-right: 2.8rem;
+    }
+
+    .gh-content .image-flow-right > .kg-image-card {
+        float: right;
+        margin-left: 2.8rem;
+    }
+
+    /* Text starts level with the image (outranks Ghost's
+       ".gh-content :is(.kg-card, table) + :not(...)" spacing) */
+    .gh-content .image-flow > .kg-image-card.kg-card + :not(.kg-card):not(table) {
+        margin-top: 0;
+    }
+
+    .gh-content .image-flow > .kg-image-card figcaption {
+        text-align: left;
+    }
+
+    /* Lists next to a left image keep their bullets clear of it */
+    .gh-content .image-flow-left > :is(ul, ol) {
+        overflow: hidden;
+    }
+}
