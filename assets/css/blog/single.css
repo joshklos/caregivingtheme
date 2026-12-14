@@ -198,3 +198,15 @@
 .single .gh-comments {
     margin-bottom: 0;
 }
+
+/* Newsletter posts: the feature image is shown as it is (its own size and
+ * shape, never cropped or enlarged), centred above the content, with no
+ * gradient or text over it */
+.single-header-newsletter .single-media img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin-right: auto;
+    margin-left: auto;
+}

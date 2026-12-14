@@ -35,6 +35,7 @@ The Ghost editor itself still previews its own colours; the palette appears on t
 
 # Posts and tag pages
 
+- **Newsletter posts** (tagged Newsletter or Newsletters) always use the plain header: title above, then the feature image at its own size (never cropped or enlarged), centred, with no gradient or text over it. The **Title over feature image** setting only affects other posts.
 - **Member discussion** appears right after the post content, above the Share button. Posts tagged Newsletter or Newsletters don't show it.
 - **"Published by"** at the end of posts can be turned off with the **Show published by** setting (Design > Theme > Post).
 - **You might also like:** up to 3 posts sharing a topic tag with the post. Blog, Newsletter(s) and internal tags (like `#pinned`) don't count, so a post needs a topic tag (e.g. Self-care) to show the section. Turn it off with **Show related posts** (Design > Theme > Post).
